@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📈 Analytics — {{ url['short_code'] }}</h2>
+<p class="text-muted">{{ url['original_url'][:60] }}...</p>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center p-3 bg-primary text-white">
+            <h2>{{ url['total_clicks'] }}</h2>
+            <p>Total Clicks</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3 bg-success text-white">
+            <h2>{{ clicks_by_country | length }}</h2>
+            <p>Countries</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Clicks Over Time -->
+    <div class="col-md-8 mb-4">
+        <div class="card p-3">
+            <h5>Clicks Last 7 Days</h5>
+            <canvas id="clicksChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Device Breakdown -->
+    <div class="col-md-4 mb-4">
+        <div class="card p-3">
+            <h5>By Device</h5>
+            <canvas id="deviceChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Top Countries -->
+    <div class="col-md-6 mb-4">
+        <div class="card p-3">
+            <h5>Top Countries</h5>
+            <table class="table table-sm">
+                {% for row in clicks_by_country %}
+                <tr>
+                    <td>{{ row['country'] }}</td>
+                    <td><span class="badge bg-primary">{{ row['count'] }}</span></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    <!-- Top Referrers -->
+    <div class="col-md-6 mb-4">
+        <div class="card p-3">
+            <h5>Top Referrers</h5>
+            <table class="table table-sm">
+                {% for row in clicks_by_referrer %}
+                <tr>
+                    <td>{{ row['referrer'][:40] }}</td>
+                    <td><span class="badge bg-success">{{ row['count'] }}</span></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Clicks over time
+new Chart(document.getElementById('clicksChart'), {
+    type: 'line',
+    data: {
+        labels: {{ clicks_by_day | map(attribute='day') | list | tojson }},
+        datasets: [{
+            label: 'Clicks',
+            data: {{ clicks_by_day | map(attribute='count') | list | tojson }},
+            borderColor: '#3498db',
+            backgroundColor: 'rgba(52,152,219,0.1)',
+            fill: true, tension: 0.4
+        }]
+    }
+});
+
+// Device pie chart
+new Chart(document.getElementById('deviceChart'), {
+    type: 'doughnut',
+    data: {
+        labels: {{ clicks_by_device | map(attribute='device') | list | tojson }},
+        datasets: [{
+            data: {{ clicks_by_device | map(attribute='count') | list | tojson }},
+            backgroundColor: ['#3498db', '#e74c3c', '#2ecc71']
+        }]
+    }
+});
+</script>
+{% endblock %}
