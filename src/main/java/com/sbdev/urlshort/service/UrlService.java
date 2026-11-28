@@ -1,11 +1,13 @@
 package com.sbdev.urlshort.service;
 
-import com.sbdev.urlshort.model.Url;
-import com.sbdev.urlshort.repo.UrlRepo;
 import java.security.SecureRandom;
 import java.util.Random;
+
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+
+import com.sbdev.urlshort.model.Url;
+import com.sbdev.urlshort.repo.UrlRepo;
 
 @Service
 public class UrlService {

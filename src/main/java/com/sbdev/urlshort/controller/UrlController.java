@@ -1,13 +1,14 @@
 package com.sbdev.urlshort.controller;
 
-import com.sbdev.urlshort.dto.Req;
-import com.sbdev.urlshort.dto.Res;
-import com.sbdev.urlshort.service.UrlService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.sbdev.urlshort.dto.Req;
+import com.sbdev.urlshort.dto.Res;
+import com.sbdev.urlshort.service.UrlService;
 
 @RestController
 @RequestMapping("/api")
