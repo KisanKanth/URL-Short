@@ -1,13 +1,11 @@
 package com.sbdev.urlshort.service;
 
-import java.security.SecureRandom;
-import java.util.Random;
-
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.stereotype.Service;
-
 import com.sbdev.urlshort.model.Url;
 import com.sbdev.urlshort.repo.UrlRepo;
+import java.security.SecureRandom;
+import java.util.Random;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
 
 @Service
 public class UrlService {
@@ -44,5 +42,12 @@ public class UrlService {
             }
         }
         throw new RuntimeException("could not generate a unique code");
+    }
+
+   
+    public String find(String code) {
+        Url u = repo.findByCode(code);
+        if (u == null) return null;
+        return u.getLongUrl();
     }
 }

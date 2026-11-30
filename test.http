@@ -1,4 +1,21 @@
+### valid (expect 200)
 POST http://localhost:8080/api/shorten
 Content-Type: application/json
 
 {"url": "https://www.google.com"}
+
+### empty object (expect 400: url is required...)
+POST http://localhost:8080/api/shorten
+Content-Type: application/json
+
+{}
+
+### no http (expect 400: must start with http...)
+POST http://localhost:8080/api/shorten
+Content-Type: application/json
+
+{"url": "www.google.com"}
+
+### no body (expect 400: body is missing...)
+POST http://localhost:8080/api/shorten
+Content-Type: application/json
