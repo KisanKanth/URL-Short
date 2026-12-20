@@ -1,11 +1,15 @@
 package com.sbdev.urlshort.service;
 
+import java.security.SecureRandom;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Random;                                    // NEW
+
+import org.springframework.dao.DataIntegrityViolationException;                                             // NEW
+import org.springframework.stereotype.Service;
+
 import com.sbdev.urlshort.model.Url;
 import com.sbdev.urlshort.repo.UrlRepo;
-import java.security.SecureRandom;
-import java.util.Random;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.stereotype.Service;
 
 @Service
 public class UrlService {
@@ -28,12 +32,17 @@ public class UrlService {
         return s;
     }
 
-    public String shorten(String longUrl) {
+    public String shorten(String longUrl, Integer days) {          // CHANGED: new parameter
+        LocalDateTime exp = null;                                   // NEW
+        if (days != null) {                                         // NEW
+            exp = LocalDateTime.now().plusDays(days);               // NEW
+        }                                                           // NEW
         for (int i = 0; i < 5; i++) {
             String code = gen();
             Url u = new Url();
             u.setCode(code);
             u.setLongUrl(longUrl);
+            u.setExpires(exp);                                      // NEW
             try {
                 repo.save(u);
                 return code;
@@ -44,10 +53,15 @@ public class UrlService {
         throw new RuntimeException("could not generate a unique code");
     }
 
-   
-    public String find(String code) {
-        Url u = repo.findByCode(code);
-        if (u == null) return null;
-        return u.getLongUrl();
+    public Url find(String code) {                                  // CHANGED: returns the whole Url
+        return repo.findByCode(code);
+    }
+
+    public void hit(String code) {                                  // NEW
+        repo.addClick(code);
+    }
+
+    public List<Url> all() {                                        // NEW
+        return repo.findAllByOrderByCreatedDesc();
     }
 }

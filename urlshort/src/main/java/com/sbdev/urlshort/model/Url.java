@@ -25,6 +25,8 @@ public class Url {
 
     private int clicks = 0;
 
+    private LocalDateTime expires;   // NEW: null means the link never expires
+
     public Long getId() { return id; }
     public String getCode() { return code; }
     public void setCode(String code) { this.code = code; }
@@ -33,4 +35,6 @@ public class Url {
     public LocalDateTime getCreated() { return created; }
     public int getClicks() { return clicks; }
     public void setClicks(int clicks) { this.clicks = clicks; }
+    public LocalDateTime getExpires() { return expires; }                     // NEW
+    public void setExpires(LocalDateTime expires) { this.expires = expires; } // NEW
 }
